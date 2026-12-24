@@ -5,7 +5,7 @@
     <meta name = "viewport"
     content = "width=device-width,
     initial-scale =1.0">
-    <title>Portfolio Website</title>
+    <title>Yash Shahi</title>
     <link rel = "stylesheet" href = "/css/style.css">
     <link rel ="stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
@@ -47,7 +47,7 @@
     </header>
     <section id ="about" class ="about">
         <div class ="about-container">
-            <img src ="assets/headshot1.png" alt="">
+            
             <div class="info-box">
                 <div class="text">
                     <h3>Hi, I'm</h3>
@@ -55,8 +55,9 @@
                     <span>Aspiring Data Scientist</span>
 
                 </div>
+                
                 <div class = "btn-group">
-                    <a href="documents/Yash_CV.pdf" class="btn" download>Download CV</a>
+                    <a href="documents/YashShahi_.pdf" class="btn" download>Download CV</a>
                     <a href="#contact" class="btn">Contact</a>
                 </div>
                 <div class = "socials">
@@ -67,6 +68,45 @@
                      <a href="https://www.linkedin.com/in/yashshahi/" target="_blank">
                         <i class="fa-brands fa-linkedin"></i>
                     </a>
+                    </a>
+
+                     <a href="https://x.com/QuantShahi" target="_blank">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                </div>
+            </div>
+                    <!-- RIGHT SIDE -->
+                <div class="about-description">
+
+                    <h2>About Me</h2>
+
+                    <p>
+                        I'm a curious builder who enjoys turning messy, 
+                        real-world problems into clean, practical technical solutions.
+                    </p>
+
+                    <p>
+                        Currently, I'm exploring projects at the intersection of 
+                        <strong>finance and AI</strong>, 
+                        while blogging about my experiences and documenting my journey along the way. 
+                        With a background in <strong>Economics</strong>, I'm working towards 
+                        carving my path in <strong>Data Science and Analytics</strong>, 
+                        constantly learning, experimenting, and building along the way.
+                     </p>
+
+                    <p>
+                        Outside of work, you'll probably find me playing the guitar, 
+                         or experimenting in the kitchen as I learn to cook.
+                    </p>
+                    <p>
+                         Have an interesting project in mind or just want to exchange ideas?
+                        I'm always 
+                        <a href="https://www.linkedin.com/in/yashshahi"
+                        class="connect-link"
+                        target="_blank"
+                        rel="noopener noreferrer">open to connecting!</a>
+                    </p>
+
                 </div>
 
             </div>
@@ -87,7 +127,7 @@
 
             <!-- Blog 1 -->
             <div class="blog-card">
-                <span class="blog-category">Python</span>
+                <span class="blog-category">Life-update</span>
 
                 <h3>My Journey into Data Science</h3>
 
@@ -96,9 +136,11 @@
                     statistics and exploring the world of data science.
                 </p>
 
-                <span class="blog-date">December 2026</span>
+                <span class="blog-date">November 2026</span>
 
-                <a href="blogs/my-journey.html">Read More →</a>
+                <a href="blog/journey.html">
+                Read More →
+                </a>
             </div>
 
             <!-- Blog 2 -->
@@ -142,9 +184,9 @@
         <div class="projects-grid">
 
             <div class="projects-card">
-                <img src="projects/_(12).jpeg" alt="">
-                <h3>Project X</h3>
-                <p>panda pandu panda pandu panda pandu sala pandu panda</p>
+                <img src="projects/crpUml.png" alt="">
+                <h3>Credit Risk Prediction Using ML</h3>
+                <p>An end-to-end machine learning pipeline for credit default classification.</p>
 
                 <div class="btn-group">
                     <div class="btn">Live Demo</div>
@@ -177,6 +219,69 @@
         </div>
     </section>
 
+   
+    <!-- BOOKSHELF SECTION -->
+
+    <section id="bookshelf" class="bookshelf">
+
+        <h2 class="section-title">Currently on My Bookshelf</h2>
+
+        <p class="bookshelf-subtitle">
+            A glimpse into what I'm reading, exploring and learning.
+        </p>
+
+        <div class="reading-container">
+
+            <!-- BOOK 1 -->
+            <div class="reading-card">
+                <div class="book-cover">
+                    <img src="book/reminiscens of stock operator.png" alt="Book 1">
+                </div>
+
+                <h3>Reminiscences of a Stock Operator</h3>
+                <p class="book-author">Edwin Lefèvre</p>
+                <span class="reading-status">Currently Reading</span>
+            </div>
+
+
+            <!-- BOOK 2 -->
+            <div class="reading-card">
+                <div class="book-cover">
+                    <img src="book/images.png" alt="Book 2">
+                </div>
+
+                <h3>Deep Work</h3>
+                <p class="book-author">Cal Newport</p>
+                <span class="completed-status">Completed</span>
+            </div>
+
+
+            <!-- BOOK 3 -->
+            <div class="reading-card">
+                <div class="book-cover">
+                    <img src="book/2.png" alt="Book 3">
+                </div>
+
+                <h3>No Rules Rules</h3>
+                <p class="book-author">Reed Hastings</p>
+                <span class="want-status">Want to Read</span>
+            </div>
+
+        </div>
+
+        <!-- FULL BOOKSHELF BUTTON -->
+
+        <div class="bookshelf-button">
+            <a href="bookshelf.html" class="btn">
+                View Full Bookshelf →
+            </a>
+        </div>
+
+    </section>
+
+
+
+
     <section class="contact" id="contact">
         <div class="input-box">
             <h2 class="section-title">Contact Me</h2>
@@ -185,11 +290,15 @@
                 <i class="fa-regular fa-envelope"></i>
             </div> 
             
-            <div class="btn">Submit</div>
+            <button type="submit" class="btn submit-btn">
+                Submit
+            </button>
         </div>
 
 
     </section>
+
+    
 
     <footer>
         <ul>
@@ -207,6 +316,10 @@
             </li>
             <li>
                 <a href="#contact">Contact</a>
+
+            </li>
+            <li>
+                <a href="bookshelf.html">Bookshelf</a>
 
             </li>
         </ul>

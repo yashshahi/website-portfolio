@@ -7,107 +7,7 @@
     <title>My Bookshelf | Yash Shahi</title>
 
     <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        .bookshelf {
-            padding: 9rem 10%;
-            min-height: 100vh;
-        }
-
-        .bookshelf-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .bookshelf-header h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .bookshelf-header p {
-            color: var(--secondary-text);
-        }
-
-        .book-category {
-            margin-bottom: 4rem;
-        }
-
-        .book-category h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .book-grid {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(180px, 1fr));
-            gap: 2rem;
-        }
-
-        .book-card {
-            padding: 1.5rem;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .book-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .book-cover {
-            width: 100%;
-            height: 220px;
-            background: var(--input-bg);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            overflow: hidden;
-        }
-
-        .book-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .book-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .book-card p {
-            color: var(--secondary-text);
-            font-size: 0.9rem;
-        }
-
-        .book-status {
-            display: inline-block;
-            margin-top: 1rem;
-            font-size: 0.8rem;
-            color: #168b75;
-        }
-
-        .back-home {
-            display: inline-block;
-            margin-bottom: 2rem;
-            color: var(--text-color);
-        }
-
-        @media(max-width: 600px) {
-            .bookshelf {
-                padding: 8rem 5%;
-            }
-
-            .bookshelf-header h1 {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/bookshelf.css">
 </head>
 
 <body>
@@ -137,19 +37,33 @@
             <div class="book-grid">
 
                 <div class="book-card">
-
                     <div class="book-cover">
-                        <img src="assets/book1.jpg"
-                             alt="Book cover">
+                        <img src="book/reminiscensofstockoperator.png"
+                            alt="Reminiscences of a Stock Operator">
                     </div>
+                    <h3>Reminiscences of a Stock Operator</h3>
+                    <p>Edwin Lefèvre</p>
+                    <span class="book-status">Currently Reading</span>
+                </div>
 
-                    <h3>Book Title</h3>
-                    <p>Author Name</p>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/options futre and other derivatives.jpeg"
+                            alt="Options, Futures and Other Derivatives">
+                    </div>
+                    <h3>Options, Futures and Other Derivatives</h3>
+                    <p>John C. Hull</p>
+                    <span class="book-status">Currently Reading</span>
+                </div>
 
-                    <span class="book-status">
-                        Currently Reading
-                    </span>
-
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/esl.jpeg"
+                            alt="The Elements of Statistical Learning">
+                    </div>
+                    <h3>The Elements of Statistical Learning</h3>
+                    <p title="Trevor Hastie, Robert Tibshirani, Jerome Friedman">Hastie, Tibshirani &amp; Friedman</p>
+                    <span class="book-status">Currently Reading</span>
                 </div>
 
             </div>
@@ -165,19 +79,50 @@
             <div class="book-grid">
 
                 <div class="book-card">
-
                     <div class="book-cover">
-                        <img src="assets/book2.jpg"
-                             alt="Book cover">
+                        <img src="book/want/prince.jpeg" alt="The Prince">
                     </div>
+                    <h3>The Prince</h3>
+                    <p>Niccolò Machiavelli</p>
+                    <span class="book-status">On My Wishlist</span>
+                </div>
 
-                    <h3>Book Title</h3>
-                    <p>Author Name</p>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/want/meditations.jpeg" alt="Meditations">
+                    </div>
+                    <h3>Meditations</h3>
+                    <p>Marcus Aurelius</p>
+                    <span class="book-status">On My Wishlist</span>
+                </div>
 
-                    <span class="book-status">
-                        On My Wishlist
-                    </span>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/want/theartofwar.jpeg" alt="The Art of War">
+                    </div>
+                    <h3>The Art of War</h3>
+                    <p>Sun Tzu</p>
+                    <span class="book-status">On My Wishlist</span>
+                </div>
 
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/want/volumepriceanalysis.jpeg"
+                            alt="A Complete Guide to Volume Price Analysis">
+                    </div>
+                    <h3>A Complete Guide to Volume Price Analysis</h3>
+                    <p>Anna Coulling</p>
+                    <span class="book-status">On My Wishlist</span>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/want/thecouragetobedisliked.jpeg"
+                            alt="The Courage to Be Disliked">
+                    </div>
+                    <h3>The Courage to Be Disliked</h3>
+                    <p title="Ichiro Kishimi, Fumitake Koga">Ichiro Kishimi &amp; Fumitake Koga</p>
+                    <span class="book-status">On My Wishlist</span>
                 </div>
 
             </div>
@@ -193,19 +138,69 @@
             <div class="book-grid">
 
                 <div class="book-card">
-
                     <div class="book-cover">
-                        <img src="assets/book3.jpg"
-                             alt="Book cover">
+                        <img src="book/completed/atomichabbits.jpeg" alt="Atomic Habits">
                     </div>
+                    <h3>Atomic Habits</h3>
+                    <p>James Clear</p>
+                    <span class="book-status">Completed</span>
+                </div>
 
-                    <h3>Book Title</h3>
-                    <p>Author Name</p>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/completed/cues.jpeg" alt="Cues">
+                    </div>
+                    <h3>Cues</h3>
+                    <p>Vanessa Van Edwards</p>
+                    <span class="book-status">Completed</span>
+                </div>
 
-                    <span class="book-status">
-                        Completed
-                    </span>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/completed/deepwork.png" alt="Deep Work">
+                    </div>
+                    <h3>Deep Work</h3>
+                    <p>Cal Newport</p>
+                    <span class="book-status">Completed</span>
+                </div>
 
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/completed/mansearchformeanning.jpeg"
+                            alt="Man's Search for Meaning">
+                    </div>
+                    <h3>Man's Search for Meaning</h3>
+                    <p>Viktor E. Frankl</p>
+                    <span class="book-status">Completed</span>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/completed/neversplitthediff.png"
+                            alt="Never Split the Difference">
+                    </div>
+                    <h3>Never Split the Difference</h3>
+                    <p title="Chris Voss with Tahl Raz">Chris Voss with Tahl Raz</p>
+                    <span class="book-status">Completed</span>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/completed/norulesrules.png" alt="No Rules Rules">
+                    </div>
+                    <h3>No Rules Rules</h3>
+                    <p title="Reed Hastings, Erin Meyer">Reed Hastings &amp; Erin Meyer</p>
+                    <span class="book-status">Completed</span>
+                </div>
+
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="book/completed/howimade2mil.jpeg"
+                            alt="How I Made $2,000,000 in the Stock Market">
+                    </div>
+                    <h3>How I Made $2,000,000 in the Stock Market</h3>
+                    <p>Nicolas Darvas</p>
+                    <span class="book-status">Completed</span>
                 </div>
 
             </div>

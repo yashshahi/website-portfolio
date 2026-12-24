@@ -1,0 +1,188 @@
+/* ===== Theme colours (scoped, so style.css isn't affected) ===== */
+.bookshelf {
+    --shelf-bg: #f6f7f9;
+    --shelf-card: #ffffff;
+    --shelf-cover: #eceef2;
+    --shelf-text: #17191e;
+    --shelf-muted: #5c6270;
+    --shelf-border: #dde0e6;
+    --shelf-accent: #12735f;
+
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 9rem 10% 4rem;
+    background: var(--shelf-bg);
+    color: var(--shelf-text);
+}
+
+/* Dark mode: follows the device setting */
+@media (prefers-color-scheme: dark) {
+    .bookshelf {
+        --shelf-bg: #101217;
+        --shelf-card: #191c23;
+        --shelf-cover: #232730;
+        --shelf-text: #eceef2;
+        --shelf-muted: #a3a9b6;
+        --shelf-border: #2d313c;
+        --shelf-accent: #4fd1b0;
+    }
+}
+
+/* Dark / light mode: for a toggle button, overrides the device setting */
+body.dark-mode .bookshelf,
+[data-theme="dark"] .bookshelf {
+    --shelf-bg: #101217;
+    --shelf-card: #191c23;
+    --shelf-cover: #232730;
+    --shelf-text: #eceef2;
+    --shelf-muted: #a3a9b6;
+    --shelf-border: #2d313c;
+    --shelf-accent: #4fd1b0;
+}
+
+body.light-mode .bookshelf,
+[data-theme="light"] .bookshelf {
+    --shelf-bg: #f6f7f9;
+    --shelf-card: #ffffff;
+    --shelf-cover: #eceef2;
+    --shelf-text: #17191e;
+    --shelf-muted: #5c6270;
+    --shelf-border: #dde0e6;
+    --shelf-accent: #12735f;
+}
+
+.bookshelf *,
+.bookshelf *::before,
+.bookshelf *::after {
+    box-sizing: border-box;
+}
+
+/* ===== Header ===== */
+.back-home {
+    display: inline-block;
+    margin-bottom: 2rem;
+    color: var(--shelf-text);
+}
+
+.bookshelf-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.bookshelf-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.bookshelf-header p {
+    color: var(--shelf-muted);
+}
+
+.book-category {
+    margin-bottom: 4rem;
+}
+
+.book-category h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== Grid: fixed column width keeps cards equal in every section ===== */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 220px);
+    justify-content: start;
+    gap: 2rem;
+}
+
+/* ===== Card ===== */
+.book-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1rem;
+    background: var(--shelf-card);
+    color: var(--shelf-text);
+    border: 1px solid var(--shelf-border);
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ===== Cover: same shape everywhere, whole image centred ===== */
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    background: var(--shelf-cover);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.book-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;          /* use "cover" to fill the box and crop edges */
+    object-position: center;
+}
+
+/* ===== Text: fixed heights so long titles don't stretch a card ===== */
+.book-card h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    height: 4.05em;               /* 3 lines */
+    margin: 0 0 0.5rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.book-card p {
+    color: var(--shelf-muted);
+    font-size: 0.9rem;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-status {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--shelf-accent);
+}
+
+/* ===== Mobile: two equal columns ===== */
+@media (max-width: 600px) {
+    .bookshelf {
+        padding: 8rem 5% 3rem;
+    }
+
+    .bookshelf-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .book-card {
+        padding: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-card {
+        transition: none;
+    }
+}

@@ -1,0 +1,935 @@
+<article class="blog-post">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="blog-header">
+        <span class="blog-category">Machine Learning</span>
+
+        <h1>Feature Engineering</h1>
+
+        <p class="blog-subtitle">
+            From Raw Data to Meaningful Features — exploring, transforming,
+            experimenting, and turning data into insights, one feature at a time.
+        </p>
+
+        <div class="blog-meta">
+            <span>December 25, 2026</span>
+            <span>•</span>
+            <span>15 min read</span>
+        </div>
+    </header>
+
+
+    <!-- ================= BLOG CONTENT ================= -->
+
+    <div class="blog-content">
+
+        <p class="blog-intro">
+            <strong>
+                A better model doesn't always start with a better algorithm.
+                Sometimes, it starts with better features.
+            </strong>
+        </p>
+
+        <p>
+            Just sitting there, putting in hours learning EDA, and suddenly,
+            something clicks. Training a machine learning model isn't just
+            about fetching the data, cleaning it, splitting it into training
+            and testing sets, and feeding it into a model to get an accuracy score.
+        </p>
+
+        <p>
+            There's a lot more to it. Sometimes, the real difference comes
+            from how well you understand your data and engineer the features.
+        </p>
+
+        <p>
+            Here are a few things I've learned about feature engineering
+            along the way.
+        </p>
+
+
+        <!-- ================= FEATURE SELECTION ================= -->
+
+        <h2>1. Feature Selection</h2>
+
+        <p>
+            Feature selection is the process of identifying and selecting
+            the most relevant features from an existing dataset for model building.
+            Instead of feeding every available column into the model, we identify
+            the features that contribute the most towards predicting our target variable.
+        </p>
+
+
+        <!-- ================= FEATURE EXTRACTION ================= -->
+
+        <h2>2. Feature Extraction</h2>
+
+        <p>
+            Feature extraction is the process of transforming existing data
+            or combining existing features to create new, meaningful representations.
+        </p>
+
+        <p>
+            The idea is to extract more useful information from the data
+            we already have.
+        </p>
+
+        <p>
+            For example, instead of directly using separate columns like
+            <strong>Date of Birth</strong> and <strong>Current Date</strong>,
+            we can extract a new feature called <strong>Age</strong>.
+        </p>
+
+        <p>
+            The model now receives a more meaningful, domain-specific feature
+            instead of having to learn the relationship between two separate dates.
+        </p>
+
+        <p>
+            <strong>
+                The goal is simple: We don't want to feed random or irrelevant
+                information into our model. We want to provide features that
+                represent meaningful patterns and relationships within the data.
+            </strong>
+        </p>
+
+
+        <!-- ================= IMPORTANCE ================= -->
+
+        <h2>Why is Feature Engineering Important?</h2>
+
+        <h3>1. Reduces Model Complexity</h3>
+
+        <ul>
+            <li>
+                Feature selection reduces the total number of features by
+                removing irrelevant or redundant columns.
+            </li>
+
+            <li>
+                Feature extraction can reduce dimensionality by transforming
+                existing information into fewer, more meaningful features.
+            </li>
+
+            <li>
+                Reducing unnecessary features can make computation faster
+                and models easier to interpret.
+            </li>
+        </ul>
+
+        <h3>2. Helps Reduce Overfitting</h3>
+
+        <p>
+            When a dataset contains too many irrelevant or noisy features,
+            a model may start learning unnecessary patterns from the training data.
+        </p>
+
+        <p>
+            By selecting relevant features and removing noise, we help the model
+            focus on meaningful relationships, potentially improving its ability
+            to generalise to unseen data.
+        </p>
+
+
+        <!-- ================= FEATURE SELECTION METHODS ================= -->
+
+        <h2>Feature Selection Techniques</h2>
+
+        <p>
+            There are three major approaches to feature selection.
+            Let's understand them one by one.
+        </p>
+
+
+        <!-- ================= FILTER METHODS ================= -->
+
+        <h3>1. Filter Methods</h3>
+
+        <p>
+            Filter methods select features using statistical techniques,
+            without training a machine learning model.
+        </p>
+
+        <p>
+            They evaluate the relationship between individual features
+            and the target variable, or identify redundant features.
+            The idea is to remove features that provide little useful information.
+        </p>
+
+        <h3>Some Commonly Used Techniques</h3>
+
+        <ul>
+            <li>Correlation</li>
+            <li>Chi-Square Test</li>
+            <li>ANOVA (Analysis of Variance)</li>
+            <li>Information Gain</li>
+        </ul>
+
+
+        <!-- ================= REDUNDANCY ================= -->
+
+        <h3>Important Concept: Feature Redundancy</h3>
+
+        <p>
+            We generally want to avoid highly correlated independent features
+            when they carry nearly identical information.
+        </p>
+
+        <p>
+            Redundancy occurs when two or more features contain overlapping
+            or very similar information.
+        </p>
+
+        <p>
+            For example, if a dataset contains <strong>Age in Years</strong>
+            and <strong>Age in Months</strong>, these features are likely
+            to carry almost the same information. Keeping both might not
+            provide much additional value to the model.
+        </p>
+
+
+        <!-- ================= CORRELATION ================= -->
+
+        <h3>1. Correlation (Pearson Correlation Coefficient)</h3>
+
+        <p>
+            Pearson correlation measures the strength and direction of the
+            linear relationship between two numerical variables.
+        </p>
+
+        <p><strong>Pearson Correlation Formula:</strong></p>
+
+        <div class="formula">
+            r =
+            Σ[(xᵢ - x̄)(yᵢ - ȳ)] /
+            √[Σ(xᵢ - x̄)² × Σ(yᵢ - ȳ)²]
+        </div>
+
+        <p><strong>Where:</strong></p>
+
+        <ul>
+            <li><strong>r:</strong> Correlation coefficient.</li>
+            <li><strong>xᵢ, yᵢ:</strong> Individual observations.</li>
+            <li><strong>x̄, ȳ:</strong> Mean values of the two variables.</li>
+        </ul>
+
+        <p><strong>Interpretation:</strong></p>
+
+        <ul>
+            <li>+1: Perfect positive correlation.</li>
+            <li>0: No linear correlation.</li>
+            <li>-1: Perfect negative correlation.</li>
+        </ul>
+
+        <p>
+            A correlation matrix helps identify highly correlated features
+            that may contain redundant information.
+        </p>
+
+        <p>
+            However, correlation alone doesn't mean that a feature should
+            automatically be removed. We should also consider its relationship
+            with the target variable.
+        </p>
+
+
+        <!-- ================= ANOVA ================= -->
+
+        <h3>2. ANOVA (Analysis of Variance)</h3>
+
+        <p>
+            ANOVA is commonly used when the input features are numerical
+            and the target variable is categorical.
+        </p>
+
+        <p>
+            It helps determine whether the mean values of a numerical feature
+            differ significantly across different target classes.
+        </p>
+
+        <p><strong>F-Statistic Formula:</strong></p>
+
+        <div class="formula">
+            F = MSB / MSW
+        </div>
+
+        <p>
+            Where:
+        </p>
+
+        <ul>
+            <li><strong>MSB:</strong> Mean Square Between Groups.</li>
+            <li><strong>MSW:</strong> Mean Square Within Groups.</li>
+        </ul>
+
+        <p><strong>Detailed Calculation:</strong></p>
+
+        <div class="formula">
+            MSB = SSB / (k - 1)
+        </div>
+
+        <div class="formula">
+            MSW = SSW / (N - k)
+        </div>
+
+        <p><strong>Where:</strong></p>
+
+        <ul>
+            <li><strong>SSB:</strong> Sum of Squares Between Groups.</li>
+            <li><strong>SSW:</strong> Sum of Squares Within Groups.</li>
+            <li><strong>k:</strong> Number of groups.</li>
+            <li><strong>N:</strong> Total number of observations.</li>
+        </ul>
+
+        <p><strong>Understanding the two variances:</strong></p>
+
+        <ul>
+            <li>
+                <strong>Between-group variance:</strong>
+                Measures how far apart the group averages are from one another.
+            </li>
+
+            <li>
+                <strong>Within-group variance:</strong>
+                Measures how spread out the values are within each individual group.
+            </li>
+        </ul>
+
+        <p>
+            A higher F-statistic generally indicates that the group means
+            differ more relative to the variation within groups.
+            The p-value helps determine whether these differences
+            are statistically significant.
+        </p>
+
+        <p>
+            A low p-value suggests that at least one group mean differs
+            significantly from the others.
+        </p>
+
+
+        <!-- ================= CHI SQUARE ================= -->
+
+        <h3>3. Chi-Square Test</h3>
+
+        <p>
+            The Chi-Square test evaluates whether two categorical variables
+            are statistically associated.
+        </p>
+
+        <p>
+            It compares two types of frequencies:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Observed Frequency (O):</strong>
+                The actual number of occurrences for each combination
+                of feature and target categories in the dataset.
+            </li>
+
+            <li>
+                <strong>Expected Frequency (E):</strong>
+                The number of occurrences we would expect if the feature
+                and target variable were independent.
+            </li>
+        </ul>
+
+        <p><strong>Chi-Square Formula:</strong></p>
+
+        <div class="formula">
+            χ² = Σ [(Oᵢ - Eᵢ)² / Eᵢ]
+        </div>
+
+        <p><strong>Expected Frequency Formula:</strong></p>
+
+        <div class="formula">
+            E = (Row Total × Column Total) / Grand Total
+        </div>
+
+        <p><strong>Where:</strong></p>
+
+        <ul>
+            <li><strong>χ²:</strong> Chi-Square statistic.</li>
+            <li><strong>Oᵢ:</strong> Observed frequency.</li>
+            <li><strong>Eᵢ:</strong> Expected frequency.</li>
+        </ul>
+
+        <p><strong>Interpretation:</strong></p>
+
+        <ul>
+            <li>
+                <strong>High Chi-Square / Low p-value:</strong>
+                Indicates evidence of an association between the feature
+                and target variable. The feature may be useful.
+            </li>
+
+            <li>
+                <strong>Low Chi-Square / High p-value:</strong>
+                Indicates insufficient evidence of an association.
+                The feature may provide limited predictive information.
+            </li>
+        </ul>
+
+        <p>
+            A commonly used significance threshold is p-value &lt; 0.05,
+            although it should always be interpreted in context.
+        </p>
+
+
+        <!-- ================= INFORMATION GAIN ================= -->
+
+        <h3>4. Information Gain (Entropy)</h3>
+
+        <p>
+            Information Gain measures how much uncertainty about the target
+            variable is reduced when we know the value of a particular feature.
+        </p>
+
+        <p><strong>Entropy Formula:</strong></p>
+
+        <div class="formula">
+            H(X) = -Σ p(x) log₂ p(x)
+        </div>
+
+        <p><strong>Information Gain Formula:</strong></p>
+
+        <div class="formula">
+            IG(Target, Feature) =
+            H(Target) - H(Target | Feature)
+        </div>
+
+        <p><strong>Where:</strong></p>
+
+        <ul>
+            <li><strong>H(Target):</strong> Initial uncertainty in the target.</li>
+            <li><strong>H(Target | Feature):</strong> Remaining uncertainty after observing the feature.</li>
+            <li><strong>p(x):</strong> Probability of an outcome.</li>
+        </ul>
+
+        <p>
+            Higher Information Gain means the feature provides more information
+            about the target variable.
+        </p>
+
+
+        <!-- ================= WRAPPER METHODS ================= -->
+
+        <h2>2. Wrapper Methods</h2>
+
+        <p>
+            Wrapper methods select features by repeatedly training and
+            evaluating a machine learning model.
+        </p>
+
+        <p>
+            Instead of relying only on statistical relationships, they evaluate
+            how different combinations of features affect model performance.
+        </p>
+
+        <ul>
+            <li>They try different combinations of features.</li>
+            <li>They train a model using each combination.</li>
+            <li>They compare performance using an evaluation metric.</li>
+            <li>They select the combination that performs best.</li>
+        </ul>
+
+        <p>
+            Wrapper methods can produce good feature subsets, but they are
+            computationally expensive because the model needs to be trained
+            multiple times.
+        </p>
+
+
+        <!-- ================= EXHAUSTIVE ================= -->
+
+        <h3>1. Exhaustive Feature Selection</h3>
+
+        <p>
+            Exhaustive Feature Selection evaluates all possible combinations
+            of features to identify the best-performing subset.
+        </p>
+
+        <p>
+            For example, if we have four features, the algorithm can evaluate
+            different combinations of one, two, three, and four features.
+        </p>
+
+        <p>
+            Each combination is evaluated using a machine learning model
+            and an appropriate performance metric.
+        </p>
+
+        <h3>Common Evaluation Metrics</h3>
+
+        <ul>
+            <li>
+                <strong>Accuracy:</strong>
+                Used for classification problems.
+            </li>
+
+            <li>
+                <strong>MSE / RMSE:</strong>
+                Used for regression problems.
+            </li>
+
+            <li>
+                <strong>Cross-validation Score:</strong>
+                Helps provide a more reliable estimate of model performance.
+            </li>
+        </ul>
+
+        <p>
+            The biggest drawback is computational cost. As the number of
+            features increases, the number of possible combinations grows exponentially.
+        </p>
+
+
+        <!-- ================= SEQUENTIAL ================= -->
+
+        <h3>2. Sequential Feature Selection</h3>
+
+        <p>
+            Sequential methods add or remove features step by step based
+            on model performance.
+        </p>
+
+        <p><strong>Sequential Forward Selection:</strong></p>
+
+        <ul>
+            <li>Starts with an empty feature set.</li>
+            <li>Adds one feature at each step.</li>
+            <li>Selects the feature that improves model performance the most.</li>
+            <li>Continues until a stopping condition is reached.</li>
+        </ul>
+
+        <p><strong>Sequential Backward Selection:</strong></p>
+
+        <ul>
+            <li>Starts with all available features.</li>
+            <li>Removes one feature at a time.</li>
+            <li>Removes the feature whose removal has the least negative impact on performance.</li>
+            <li>Continues until a stopping condition is reached.</li>
+        </ul>
+
+
+        <!-- ================= RFE ================= -->
+
+        <h3>3. Recursive Feature Elimination (RFE)</h3>
+
+        <p>
+            RFE is a wrapper-based technique that recursively removes
+            the least important features.
+        </p>
+
+        <ul>
+            <li>Train a model using all available features.</li>
+            <li>Rank features based on their importance or coefficients.</li>
+            <li>Remove the least important feature or features.</li>
+            <li>Retrain the model using the remaining features.</li>
+            <li>Repeat until the desired number of features is reached.</li>
+        </ul>
+
+        <p>
+            RFE helps identify a smaller feature subset that retains
+            useful predictive information.
+        </p>
+
+
+        <!-- ================= EMBEDDED METHODS ================= -->
+
+        <h2>3. Embedded Methods</h2>
+
+        <p>
+            Embedded methods combine feature selection with model training.
+            The model itself determines which features contribute meaningfully
+            during the learning process.
+        </p>
+
+        <p>
+            Unlike wrapper methods, they don't need to repeatedly evaluate
+            every possible feature combination.
+        </p>
+
+
+        <!-- ================= LASSO ================= -->
+
+        <h3>1. LASSO Regression (L1 Regularisation)</h3>
+
+        <p>
+            LASSO stands for Least Absolute Shrinkage and Selection Operator.
+            It is a type of linear regression that uses L1 regularisation.
+        </p>
+
+        <p>
+            It adds a penalty based on the absolute values of model coefficients.
+            This penalty can shrink some coefficients all the way to zero,
+            effectively removing those features from the model.
+        </p>
+
+        <p><strong>Objective Function:</strong></p>
+
+        <div class="formula">
+            Minimize:
+            Σ(yᵢ - ŷᵢ)² + λΣ|βⱼ|
+        </div>
+
+        <p><strong>Where:</strong></p>
+
+        <ul>
+            <li><strong>yᵢ:</strong> Actual value.</li>
+            <li><strong>ŷᵢ:</strong> Predicted value.</li>
+            <li><strong>βⱼ:</strong> Model coefficients.</li>
+            <li><strong>λ:</strong> Regularisation strength.</li>
+        </ul>
+
+        <p>
+            As the regularisation strength increases, more coefficients
+            may shrink to zero, effectively removing features.
+        </p>
+
+        <p>
+            <strong>Key takeaway:</strong>
+            LASSO performs both regularisation and feature selection.
+        </p>
+
+
+        <!-- ================= RIDGE ================= -->
+
+        <h3>2. Ridge Regression (L2 Regularisation)</h3>
+
+        <p>
+            Ridge regression uses L2 regularisation. It penalises large
+            coefficients and shrinks them towards zero.
+        </p>
+
+        <p><strong>Objective Function:</strong></p>
+
+        <div class="formula">
+            Minimize:
+            Σ(yᵢ - ŷᵢ)² + λΣβⱼ²
+        </div>
+
+        <p>
+            Unlike LASSO, Ridge generally does not force coefficients
+            to become exactly zero.
+        </p>
+
+        <p>
+            <strong>Key takeaway:</strong>
+            Ridge reduces the influence of less useful features but
+            typically retains all features.
+        </p>
+
+
+        <!-- ================= ELASTIC NET ================= -->
+
+        <h3>3. Elastic Net</h3>
+
+        <p>
+            Elastic Net combines both L1 and L2 regularisation.
+        </p>
+
+        <p><strong>Objective Function:</strong></p>
+
+        <div class="formula">
+            Minimize:
+            Σ(yᵢ - ŷᵢ)²
+            + λ₁Σ|βⱼ|
+            + λ₂Σβⱼ²
+        </div>
+
+        <p><strong>Where:</strong></p>
+
+        <ul>
+            <li><strong>λ₁:</strong> Controls L1 regularisation.</li>
+            <li><strong>λ₂:</strong> Controls L2 regularisation.</li>
+        </ul>
+
+        <p>
+            L1 encourages sparsity and can eliminate features by shrinking
+            coefficients to zero, while L2 helps control large coefficients.
+        </p>
+
+        <p>
+            <strong>Key takeaway:</strong>
+            Elastic Net combines the feature-selection capability of LASSO
+            with the coefficient-shrinking behaviour of Ridge.
+        </p>
+
+
+        <!-- ================= TREE BASED ================= -->
+
+        <h3>4. Tree-Based Models</h3>
+
+        <p>
+            Decision Trees, Random Forests, and Gradient Boosting models
+            can provide feature importance scores.
+        </p>
+
+        <p>
+            During training, tree-based algorithms select features to make
+            splits that improve the model's predictions.
+        </p>
+
+        <p>
+            Features that contribute more to improving these splits can
+            receive higher importance scores.
+        </p>
+
+        <p>
+            However, feature importance scores should be interpreted carefully,
+            as they can be biased towards certain types of features.
+        </p>
+
+
+        <!-- ================= LOGISTIC REGRESSION ================= -->
+
+        <h3>5. Regularised Logistic Regression</h3>
+
+        <p>
+            Logistic Regression can also perform embedded feature selection
+            when combined with L1 regularisation.
+        </p>
+
+        <p>
+            The L1 penalty can shrink less useful feature coefficients
+            to zero, effectively removing them from the model.
+        </p>
+
+
+        <!-- ================= SVM ================= -->
+
+        <h3>6. Support Vector Machines with L1 Penalty</h3>
+
+        <p>
+            Support Vector Machines can use L1 regularisation to encourage
+            sparse model coefficients.
+        </p>
+
+        <p>
+            This can help eliminate less useful features, particularly
+            when working with high-dimensional datasets.
+        </p>
+
+
+        <!-- ================= IMPORTANT NOTES ================= -->
+
+        <h2>A Few Things to Keep in Mind</h2>
+
+        <ul>
+            <li>
+                Feature selection should be performed using training data,
+                not the entire dataset before splitting.
+            </li>
+
+            <li>
+                Ideally, feature selection should happen inside the
+                cross-validation process to avoid data leakage.
+            </li>
+
+            <li>
+                A feature with low individual correlation may still be
+                useful when combined with other features.
+            </li>
+
+            <li>
+                Removing features doesn't always improve model performance.
+                The goal is to find the right features, not simply the fewest features.
+            </li>
+        </ul>
+
+
+        <!-- ================= FINAL THOUGHTS ================= -->
+
+        <h2>Final Thoughts</h2>
+
+        <p>
+            Feature engineering isn't just about reducing the number of columns
+            or making computations faster.
+        </p>
+
+        <p>
+            It's about understanding the data well enough to represent it
+            in a way that makes learning easier for the model.
+        </p>
+
+        <blockquote>
+            Sometimes, the biggest improvement doesn't come from changing
+            the algorithm. It comes from changing what you feed into it.
+            <strong>And that's the beauty of feature engineering.</strong>
+        </blockquote>
+
+        <p>
+            I don't have everything figured out yet, and that's perfectly fine.
+            These are some of the concepts I've explored and understood along
+            my learning journey.
+        </p>
+
+        <p>
+            There's still a lot more to experiment with, build, and learn.
+            And this is just the beginning.
+        </p>
+
+    </div>
+
+</article>
+
+
+<!-- ================= STYLES ================= -->
+
+<style>
+
+.blog-post {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px;
+    color: var(--text-color, #1f1f1f);
+    line-height: 1.5;
+}
+
+.blog-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.blog-category {
+    color: #bd1aea;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.blog-header h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.blog-subtitle {
+    font-size: 1.1rem;
+    color: #777;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.blog-meta {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #777;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.blog-content {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.blog-content p {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.blog-intro {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 24px !important;
+}
+
+.blog-content h2 {
+    font-size: 1.7rem;
+    margin-top: 45px;
+    margin-bottom: 18px;
+    line-height: 1.3;
+}
+
+.blog-content h3 {
+    font-size: 1.3rem;
+    margin-top: 30px;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.blog-content ul {
+    padding-left: 25px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.blog-content li {
+    margin-bottom: 9px;
+}
+
+.blog-content strong {
+    font-weight: 700;
+}
+
+.blog-content blockquote {
+    margin: 40px 0;
+    padding: 20px 25px;
+    border-left: 4px solid #bd1aea;
+    background: rgba(189, 26, 234, 0.06);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    border-radius: 0 6px 6px 0;
+}
+
+.formula {
+    background: rgba(189, 26, 234, 0.06);
+    border-left: 3px solid #bd1aea;
+    padding: 14px 18px;
+    margin: 15px 0 22px;
+    border-radius: 5px;
+    font-family: "Courier New", monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .blog-post {
+        margin: 30px auto;
+        padding: 16px;
+    }
+
+    .blog-content {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .blog-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .blog-content h3 {
+        font-size: 1.15rem;
+    }
+
+    .blog-intro {
+        font-size: 1.2rem;
+    }
+
+    .blog-subtitle {
+        font-size: 1rem;
+    }
+
+    .formula {
+        font-size: 0.9rem;
+        padding: 12px;
+    }
+
+    .blog-content blockquote {
+        padding: 16px;
+    }
+
+}
+
+</style>

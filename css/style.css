@@ -146,6 +146,7 @@ section {
     gap: 5rem;
     width: 100%;
     max-width: 1200px;
+    transform:scale(1.1)
 }
 
 /* LEFT SIDE - INTRODUCTION */

@@ -764,7 +764,7 @@ body { overflow-x: hidden; }
     .nav-links.active { display: flex; }
 
     .about-container {
-        padding-top: 120px;
+        padding-top: 100px;
     }
 
     .about-description {

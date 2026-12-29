@@ -764,11 +764,11 @@ body { overflow-x: hidden; }
     .nav-links.active { display: flex; }
 
     .about-container {
-        padding-top: 150px;
+        padding-top: 120px;
     }
 
     .about-description {
-        padding-top: 65px;
+        padding-top: 55px;
     }
 
     section { padding: 7rem 5% 4rem; }

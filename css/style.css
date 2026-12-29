@@ -763,13 +763,21 @@ body { overflow-x: hidden; }
 
     .nav-links.active { display: flex; }
 
+    .about-container {
+        padding-top: 150px;
+    }
+
+    .about-description {
+        padding-top: 65px;
+    }
+
     section { padding: 7rem 5% 4rem; }
     .blogs, .projects, .bookshelf { padding: 70px 5%; }
 }
 
 /* ===== SMALL TABLETS ===== */
 @media (max-width: 768px) {
-    .about .about-container { grid-template-columns: 1fr; }
+    .about .about-container { grid-template-columns:1fr; }
     .about img { width: 50vw; }
     .info-box h1 { font-size: 3rem; }
     .info-box h3 { font-size: 1.5rem; }
